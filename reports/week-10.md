@@ -2,28 +2,28 @@
 
 ## Completed Work
 
-TODO
+No project work was done in this week (planned milestone: Proposal and planning). I started the final project late, in semester Week 13.
 
 ## Important Commits
 
-TODO
+None in this week.
 
 ## Current Functionality
 
-TODO
+None yet in this week.
 
 ## Problems Encountered
 
-TODO
+I did not start the project on time, so this milestone was missed.
 
 ## Solutions
 
-TODO
+In Week 13 I wrote the proposal, chose a realistic scope (level C, two tools), and caught up on this milestone together with the Week 13 work. The commit history shows the real dates.
 
 ## What I Learned
 
-TODO
+Nothing project-specific in this week.
 
 ## Next Week
 
-TODO
+Start the project: proposal, LLM integration and the first tools.
