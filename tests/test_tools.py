@@ -1,0 +1,68 @@
+"""Unit tests for the two tools (no model involved)."""
+import os
+
+import pytest
+
+from luau_helper import tools as toolbox
+from luau_helper.tools.api_lookup import lookup_roblox_api, load_dump
+from luau_helper.tools.luau_lint import lint_luau
+
+FIXTURE = os.path.join(os.path.dirname(__file__), "fixtures", "mini-api.json")
+
+
+@pytest.fixture(autouse=True)
+def mini_dump(monkeypatch):
+    monkeypatch.setenv("API_DUMP_PATH", FIXTURE)   # маленький кусок настоящего дампа
+    load_dump.cache_clear()
+    yield
+    load_dump.cache_clear()
+
+
+def test_lookup_member_found_through_inheritance():
+    # Touched объявлен в BasePart, а спрашиваем у Part: Part -> FormFactorPart -> BasePart
+    r = lookup_roblox_api("Part", "Touched")
+    assert r["ok"] and r["member"]["defined_in"] == "BasePart"
+    assert r["member"]["member_type"] == "Event"
+
+
+def test_lookup_method_parameters_and_deprecation():
+    r = lookup_roblox_api("TweenService", "Create")
+    assert [p["name"] for p in r["member"]["parameters"]] == ["instance", "tweenInfo", "propertyTable"]
+    assert r["member"]["return_type"] == "Tween"
+    assert "Deprecated" in lookup_roblox_api("Instance", "Remove")["member"]["tags"]
+
+
+def test_lookup_unknown_class_and_member_suggest_names():
+    r = lookup_roblox_api("TweenServce")
+    assert not r["ok"] and "TweenService" in r["did_you_mean"]
+    r = lookup_roblox_api("Players", "LocalPlayr")
+    assert not r["ok"] and "LocalPlayer" in r["did_you_mean"]
+
+
+def test_lint_finds_deprecated_calls_and_server_localplayer():
+    code = "local p = game.Players.LocalPlayer\nwait(1)\nspawn(function() end)\nscript.Parent.Touched:connect(f)\n"
+    rules = {f["rule"] for f in lint_luau(code, "server")["findings"]}
+    assert {"localplayer-on-server", "deprecated-wait", "deprecated-spawn", "lowercase-connect"} <= rules
+
+
+def test_lint_clean_code_and_loop_rule():
+    good = "while true do\n  task.wait(1)\n  print('tick')\nend\n"
+    assert lint_luau(good, "server")["findings"] == []
+    bad = "while true do\n  counter += 1\nend\n"
+    assert [f["rule"] for f in lint_luau(bad)["findings"]] == ["loop-without-yield"]
+    # task.wait и :WaitForChild не путаем с устаревшим wait()
+    assert lint_luau("task.wait(2)\nlocal h = char:WaitForChild('Humanoid')")["findings"] == []
+
+
+def test_execute_validates_arguments_and_never_raises():
+    assert "invalid arguments" in toolbox.execute("lookup_roblox_api", {"class_name": "Players; drop"})["error"]
+    assert "invalid arguments" in toolbox.execute("lint_luau", {"code": "  "})["error"]
+    assert "invalid arguments" in toolbox.execute("lint_luau", {"code": "x", "context": "moon"})["error"]
+    assert "unknown tool" in toolbox.execute("delete_files", {})["error"]
+
+
+def test_missing_dump_is_reported_as_tool_error(monkeypatch):
+    monkeypatch.setenv("API_DUMP_PATH", "no/such/file.json")
+    load_dump.cache_clear()
+    r = toolbox.execute("lookup_roblox_api", {"class_name": "Players"})
+    assert not r["ok"] and "fetch_api_dump" in r["error"]

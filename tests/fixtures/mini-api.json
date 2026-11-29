@@ -1,0 +1,441 @@
+{
+ "Classes": [
+  {
+   "Members": [
+    {
+     "Category": "Data",
+     "MemberType": "Property",
+     "Name": "Name",
+     "Security": {
+      "Read": "None",
+      "Write": "None"
+     },
+     "Serialization": {
+      "CanLoad": true,
+      "CanSave": true
+     },
+     "ThreadSafety": "ReadSafe",
+     "ValueType": {
+      "Category": "Primitive",
+      "Name": "string"
+     }
+    },
+    {
+     "Category": "Data",
+     "MemberType": "Property",
+     "Name": "Parent",
+     "Security": {
+      "Read": "None",
+      "Write": "None"
+     },
+     "Serialization": {
+      "CanLoad": true,
+      "CanSave": false
+     },
+     "Tags": [
+      "NotReplicated"
+     ],
+     "ThreadSafety": "ReadSafe",
+     "ValueType": {
+      "Category": "Class",
+      "Name": "Instance"
+     }
+    },
+    {
+     "MemberType": "Function",
+     "Name": "Destroy",
+     "Parameters": [],
+     "ReturnType": {
+      "Category": "Primitive",
+      "Name": "null"
+     },
+     "Security": "None",
+     "ThreadSafety": "Unsafe"
+    },
+    {
+     "MemberType": "Function",
+     "Name": "FindFirstChild",
+     "Parameters": [
+      {
+       "Name": "name",
+       "Type": {
+        "Category": "Primitive",
+        "Name": "string"
+       }
+      },
+      {
+       "Default": "false",
+       "Name": "recursive",
+       "Type": {
+        "Category": "Primitive",
+        "Name": "bool"
+       }
+      }
+     ],
+     "ReturnType": {
+      "Category": "Class",
+      "Name": "Instance"
+     },
+     "Security": "None",
+     "SimulationAccess": true,
+     "ThreadSafety": "Safe"
+    },
+    {
+     "MemberType": "Function",
+     "Name": "Remove",
+     "Parameters": [],
+     "ReturnType": {
+      "Category": "Primitive",
+      "Name": "null"
+     },
+     "Security": "None",
+     "Tags": [
+      "Deprecated"
+     ],
+     "ThreadSafety": "Unsafe"
+    },
+    {
+     "MemberType": "Function",
+     "Name": "WaitForChild",
+     "Parameters": [
+      {
+       "Name": "childName",
+       "Type": {
+        "Category": "Primitive",
+        "Name": "string"
+       }
+      },
+      {
+       "Name": "timeOut",
+       "Type": {
+        "Category": "Primitive",
+        "Name": "double"
+       }
+      }
+     ],
+     "ReturnType": {
+      "Category": "Class",
+      "Name": "Instance"
+     },
+     "Security": "None",
+     "Tags": [
+      "CustomLuaState",
+      "CanYield"
+     ],
+     "ThreadSafety": "Unsafe"
+    },
+    {
+     "MemberType": "Event",
+     "Name": "ChildAdded",
+     "Parameters": [
+      {
+       "Name": "child",
+       "Type": {
+        "Category": "Class",
+        "Name": "Instance"
+       }
+      }
+     ],
+     "Security": "None",
+     "ThreadSafety": "Unsafe"
+    }
+   ],
+   "MemoryCategory": "Instances",
+   "Name": "Instance",
+   "Superclass": "Object",
+   "Tags": [
+    "NotCreatable",
+    "NotBrowsable"
+   ]
+  },
+  {
+   "Members": [
+    {
+     "MemberType": "Function",
+     "Name": "GetPivot",
+     "Parameters": [],
+     "ReturnType": {
+      "Category": "DataType",
+      "Name": "CFrame"
+     },
+     "Security": "None",
+     "SimulationAccess": true,
+     "ThreadSafety": "Safe"
+    },
+    {
+     "MemberType": "Function",
+     "Name": "PivotTo",
+     "Parameters": [
+      {
+       "Name": "targetCFrame",
+       "Type": {
+        "Category": "DataType",
+        "Name": "CFrame"
+       }
+      }
+     ],
+     "ReturnType": {
+      "Category": "Primitive",
+      "Name": "null"
+     },
+     "Security": "None",
+     "SimulationAccess": true,
+     "ThreadSafety": "Unsafe"
+    }
+   ],
+   "MemoryCategory": "Instances",
+   "Name": "PVInstance",
+   "Superclass": "Instance",
+   "Tags": [
+    "NotCreatable",
+    "NotBrowsable"
+   ]
+  },
+  {
+   "Members": [
+    {
+     "Category": "Part",
+     "MemberType": "Property",
+     "Name": "Anchored",
+     "Security": {
+      "Read": "None",
+      "Write": "None"
+     },
+     "Serialization": {
+      "CanLoad": true,
+      "CanSave": true
+     },
+     "SimulationAccess": true,
+     "ThreadSafety": "ReadSafe",
+     "ValueType": {
+      "Category": "Primitive",
+      "Name": "bool"
+     }
+    },
+    {
+     "Category": "Collision",
+     "MemberType": "Property",
+     "Name": "CanCollide",
+     "Security": {
+      "Read": "None",
+      "Write": "None"
+     },
+     "Serialization": {
+      "CanLoad": true,
+      "CanSave": true
+     },
+     "SimulationAccess": true,
+     "ThreadSafety": "ReadSafe",
+     "ValueType": {
+      "Category": "Primitive",
+      "Name": "bool"
+     }
+    },
+    {
+     "Category": "Transform",
+     "MemberType": "Property",
+     "Name": "Size",
+     "Security": {
+      "Read": "None",
+      "Write": "None"
+     },
+     "Serialization": {
+      "CanLoad": true,
+      "CanSave": false
+     },
+     "SimulationAccess": true,
+     "Tags": [
+      "NotReplicated"
+     ],
+     "ThreadSafety": "ReadSafe",
+     "ValueType": {
+      "Category": "DataType",
+      "Name": "Vector3"
+     }
+    },
+    {
+     "MemberType": "Event",
+     "Name": "Touched",
+     "Parameters": [
+      {
+       "Name": "otherPart",
+       "Type": {
+        "Category": "Class",
+        "Name": "BasePart"
+       }
+      }
+     ],
+     "Security": "None",
+     "ThreadSafety": "Unsafe"
+    }
+   ],
+   "MemoryCategory": "Instances",
+   "Name": "BasePart",
+   "Superclass": "PVInstance",
+   "Tags": [
+    "NotCreatable",
+    "NotBrowsable"
+   ]
+  },
+  {
+   "Members": [
+    {
+     "Capabilities": {
+      "Read": [
+       "Basic"
+      ]
+     },
+     "Category": "Part",
+     "MemberType": "Property",
+     "Name": "Shape",
+     "Security": {
+      "Read": "None",
+      "Write": "None"
+     },
+     "Serialization": {
+      "CanLoad": true,
+      "CanSave": false
+     },
+     "Tags": [
+      "NotReplicated"
+     ],
+     "ThreadSafety": "ReadSafe",
+     "ValueType": {
+      "Category": "Enum",
+      "Name": "PartType"
+     }
+    }
+   ],
+   "MemoryCategory": "BaseParts",
+   "Name": "Part",
+   "Superclass": "FormFactorPart"
+  },
+  {
+   "Members": [
+    {
+     "Capabilities": {
+      "Read": [
+       "Players"
+      ]
+     },
+     "Category": "Data",
+     "MemberType": "Property",
+     "Name": "LocalPlayer",
+     "Security": {
+      "Read": "None",
+      "Write": "None"
+     },
+     "Serialization": {
+      "CanLoad": false,
+      "CanSave": false
+     },
+     "Tags": [
+      "ReadOnly",
+      "NotReplicated"
+     ],
+     "ThreadSafety": "ReadSafe",
+     "ValueType": {
+      "Category": "Class",
+      "Name": "Player"
+     }
+    },
+    {
+     "Capabilities": [
+      "Players"
+     ],
+     "MemberType": "Function",
+     "Name": "GetPlayers",
+     "Parameters": [],
+     "ReturnType": {
+      "Category": "DataType",
+      "Name": "Instances"
+     },
+     "Security": "None",
+     "ThreadSafety": "Safe"
+    },
+    {
+     "Capabilities": [
+      "Players"
+     ],
+     "MemberType": "Event",
+     "Name": "PlayerAdded",
+     "Parameters": [
+      {
+       "Name": "player",
+       "Type": {
+        "Category": "Class",
+        "Name": "Player"
+       }
+      }
+     ],
+     "Security": "None",
+     "ThreadSafety": "Unsafe"
+    }
+   ],
+   "MemoryCategory": "Instances",
+   "Name": "Players",
+   "Superclass": "Instance",
+   "Tags": [
+    "NotCreatable",
+    "Service"
+   ]
+  },
+  {
+   "Members": [
+    {
+     "Capabilities": [
+      "Basic"
+     ],
+     "MemberType": "Function",
+     "Name": "Create",
+     "Parameters": [
+      {
+       "Name": "instance",
+       "Type": {
+        "Category": "Class",
+        "Name": "Instance"
+       }
+      },
+      {
+       "Name": "tweenInfo",
+       "Type": {
+        "Category": "DataType",
+        "Name": "TweenInfo"
+       }
+      },
+      {
+       "Name": "propertyTable",
+       "Type": {
+        "Category": "Group",
+        "Name": "Dictionary"
+       }
+      }
+     ],
+     "ReturnType": {
+      "Category": "Class",
+      "Name": "Tween"
+     },
+     "Security": "None",
+     "ThreadSafety": "Unsafe"
+    }
+   ],
+   "MemoryCategory": "Instances",
+   "Name": "TweenService",
+   "Superclass": "Instance",
+   "Tags": [
+    "NotCreatable",
+    "Service"
+   ]
+  },
+  {
+   "Members": [],
+   "MemoryCategory": "Instances",
+   "Name": "FormFactorPart",
+   "Superclass": "BasePart",
+   "Tags": [
+    "NotCreatable"
+   ]
+  }
+ ],
+ "Version": 1
+}

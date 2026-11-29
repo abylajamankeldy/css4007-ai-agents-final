@@ -13,3 +13,7 @@ Thumbs.db
 .private/
 *.pem
 *.key
+
+# Luau Helper: large downloaded API dump and local tool logs
+data/api-dump.json
+logs/tool_calls.jsonl
