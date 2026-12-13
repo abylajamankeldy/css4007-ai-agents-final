@@ -1,4 +1,5 @@
-"""Command-line chat: python -m luau_helper   (run from the repository root with PYTHONPATH=src).
+"""Command-line chat: python -m luau_helper [--trace]   (run from the repository root with PYTHONPATH=src).
+--trace prints the execution steps of every answer (model replies, tool calls, guards).
 
 Консольный чат. Пустая строка или 'exit' — выход. Код можно вставлять несколькими строками:
 начни с ``` и закончи ``` — всё между ними уйдёт одним сообщением.
@@ -43,6 +44,9 @@ def main():
         result = run_agent(text, model, history)
         for c in result.tool_calls:
             print(f"  [tool] {c['name']}({c['arguments']}) -> {'ok' if c['ok'] else 'error'}")
+        if "--trace" in sys.argv:
+            for t in result.trace:
+                print(f"  [trace] {t}")
         print(f"\nhelper> {result.answer}")
 
 

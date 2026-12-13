@@ -13,6 +13,8 @@ Luau Helper is a terminal chat for Roblox developers. An LLM (Groq, `openai/gpt-
 User → LLM → tool selection → argument validation → tool execution → log → LLM → answer   (≤ 4 tool rounds)
 ```
 
+Guardrails in the agent loop (`src/luau_helper/agent.py`): input longer than 20 000 characters is rejected before the model is called; at most 3 tool calls per model reply and 4 tool rounds per question; a repeated call with the same tool and arguments is not executed again; tool results sent to the model are cut at 8 000 characters; only the last 20 messages of the history are kept; unknown tools and invalid arguments come back as `ok: false`; any model/client failure ends the question with a friendly answer and leaves the chat usable. `AgentResult.trace` records every step, and `python -m luau_helper --trace` prints it.
+
 ## Setup
 
 Python 3.12+.
@@ -37,7 +39,7 @@ Ask, for example, "Какие параметры у TweenService:Create?". You c
 ## Tests
 
 ```powershell
-python -m pytest -q      # 13 offline tests: tools + agent loop with a scripted fake model
+python -m pytest -q      # 35 offline tests: tools, validation, agent loop, guardrails (scripted fake model)
 npm test                 # starter checks from the instructor repository
 npm run validate         # proposal / weekly report completeness
 ```

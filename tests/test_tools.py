@@ -66,3 +66,34 @@ def test_missing_dump_is_reported_as_tool_error(monkeypatch):
     load_dump.cache_clear()
     r = toolbox.execute("lookup_roblox_api", {"class_name": "Players"})
     assert not r["ok"] and "fetch_api_dump" in r["error"]
+
+
+# ---- week 15: input validation edge cases ----
+
+@pytest.mark.parametrize("args, fragment", [
+    ({"code": "x" * 20_001}, "too long"),
+    ({"code": "wait()", "context": "browser"}, "context must be one of"),
+    ({"code": "   "}, "non-empty"),
+    ({"code": "wait()", "extra": 1}, "unknown argument"),
+    ({"code": 123}, "non-empty string"),
+])
+def test_lint_rejects_bad_arguments(args, fragment):
+    r = toolbox.execute("lint_luau", args)
+    assert r["ok"] is False and fragment in r["error"]
+
+
+@pytest.mark.parametrize("args", [
+    {"class_name": "Players; DROP TABLE"},
+    {"class_name": "../../etc/passwd"},
+    {"class_name": "Players", "member": "a b"},
+    {"class_name": ""},
+    {},
+])
+def test_lookup_rejects_unsafe_or_missing_names(args):
+    r = toolbox.execute("lookup_roblox_api", args)
+    assert r["ok"] is False and "invalid arguments" in r["error"]
+
+
+def test_lint_reports_line_numbers_for_each_finding():
+    r = lint_luau("local a = 1\nwait(1)\nspawn(f)\n", "server")
+    assert [f["line"] for f in r["findings"]] == [2, 3]
