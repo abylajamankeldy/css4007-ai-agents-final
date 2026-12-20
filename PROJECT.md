@@ -39,10 +39,22 @@ Ask, for example, "Какие параметры у TweenService:Create?". You c
 ## Tests
 
 ```powershell
-python -m pytest -q      # 35 offline tests: tools, validation, agent loop, guardrails (scripted fake model)
+python -m pytest -q      # 74 offline tests: tools, validation, agent loop, guardrails, evaluation cases (scripted fake model)
 npm test                 # starter checks from the instructor repository
 npm run validate         # proposal / weekly report completeness
 ```
+
+## Evaluation
+
+`eval/cases.json` has 32 requests: 14 API lookups, 15 code checks, 3 questions that need no tool.
+
+```powershell
+python scripts/fetch_api_dump.py          # the real Roblox API dump (also needed for lookup cases in pytest)
+python scripts/evaluate.py                # tools mode: runs the expected tool call of each case, checks the facts; no model
+python scripts/evaluate.py --live         # live mode: real model chooses the tool; needs LLM_API_KEY
+```
+
+Results are written to `eval/results-<mode>.md`. Tools mode before the week 16 fix: 27/29 (`eval/results-tools-before-fix.md`), after: 29/29 (`eval/results-tools.md`). The lint cases also run in pytest (`tests/test_eval_cases.py`).
 
 ## Code map
 
@@ -52,7 +64,7 @@ npm run validate         # proposal / weekly report completeness
 | `src/luau_helper/llm.py` | Groq/OpenAI-compatible client. API failures become `LLMError`. |
 | `src/luau_helper/tools/__init__.py` | Tool registry. `execute()` validates arguments and never raises. |
 | `src/luau_helper/tools/api_lookup.py` | Tool 1 |
-| `src/luau_helper/tools/luau_lint.py` | Tool 2 |
+| `src/luau_helper/tools/luau_lint.py` | Tool 2 (comments and string contents are masked before the rules run) |
 | `src/luau_helper/logs.py` | JSONL tool execution log |
 | `src/luau_helper/__main__.py` | Terminal chat |
 | `tests/` | pytest tests, fake model, small fixture cut from the real API dump |

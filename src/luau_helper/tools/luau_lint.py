@@ -67,14 +67,58 @@ def validate_args(args):
     return None
 
 
-def _strip_comment(line):
-    """Drop a trailing -- comment (simple: ignores '--' inside strings)."""
-    i = line.find("--")
-    return line if i < 0 else line[:i]
+def _mask(code):
+    """Blank out comments and string contents, keeping line breaks and positions.
+
+    Without this, `wait(` inside "a string" or inside a --[[ block comment ]] was reported as code
+    (found by the week 16 evaluation, cases C10 and C11).
+    Замазываем комментарии и содержимое строк пробелами: номера строк не сдвигаются.
+    """
+    out, i, n = [], 0, len(code)
+    long_open = re.compile(r"\[(=*)\[")
+
+    def blank(text):
+        return "".join(ch if ch == "\n" else " " for ch in text)
+
+    while i < n:
+        c = code[i]
+        if code.startswith("--", i):
+            m = long_open.match(code, i + 2)
+            if m:                                           # --[[ ... ]]  или  --[==[ ... ]==]
+                end = code.find("]" + m.group(1) + "]", m.end())
+                end = n if end < 0 else end + len(m.group(1)) + 2
+                out.append(blank(code[i:end]))
+                i = end
+            else:                                           # -- до конца строки
+                end = code.find("\n", i)
+                end = n if end < 0 else end
+                out.append(blank(code[i:end]))
+                i = end
+        elif c in "\"'":                                    # обычная строка; \" внутри не закрывает её
+            j = i + 1
+            while j < n and code[j] != c and code[j] != "\n":
+                j += 2 if code[j] == "\\" else 1
+            j = min(j, n)
+            if j < n and code[j] == c:                      # строка закрыта
+                out.append(c + blank(code[i + 1:j]) + c)
+                i = j + 1
+            else:                                           # не закрыта до конца строки: перевод строки не трогаем
+                out.append(c + blank(code[i + 1:j]))
+                i = j
+        elif c == "[" and long_open.match(code, i):         # длинная строка [[ ... ]]
+            m = long_open.match(code, i)
+            end = code.find("]" + m.group(1) + "]", m.end())
+            end = n if end < 0 else end + len(m.group(1)) + 2
+            out.append("[[" + blank(code[i + 2:end - 2]) + "]]" if end - i >= 4 else blank(code[i:end]))
+            i = end
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
 
 
 def lint_luau(code, context="unknown"):
-    lines = [_strip_comment(l) for l in code.splitlines()]
+    lines = _mask(code).splitlines()
     findings = []
     for n, line in enumerate(lines, start=1):
         for rule, rx, sev, msg, tip in LINE_RULES:

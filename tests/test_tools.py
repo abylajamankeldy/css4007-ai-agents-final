@@ -97,3 +97,32 @@ def test_lookup_rejects_unsafe_or_missing_names(args):
 def test_lint_reports_line_numbers_for_each_finding():
     r = lint_luau("local a = 1\nwait(1)\nspawn(f)\n", "server")
     assert [f["line"] for f in r["findings"]] == [2, 3]
+
+
+# ---- week 16: regressions found by the evaluation (eval/cases.json, C10 and C11) ----
+
+@pytest.mark.parametrize("code", [
+    'print("please wait(5) seconds")',                 # внутри строки
+    "print('spawn(f) and :connect(x)')",
+    '--[[\nwait(1)\nspawn(f)\n]]\nprint(1)',            # блочный комментарий
+    '--[==[ wait(1) ]==] print(1)',
+    'local s = [[ wait(1) ]]',                          # длинная строка
+    'print("quote \\" wait(1)")',                       # экранированная кавычка не закрывает строку
+])
+def test_lint_ignores_code_inside_strings_and_comments(code):
+    assert lint_luau(code)["findings"] == []
+
+
+def test_lint_line_numbers_survive_masking():
+    code = '--[[ one\ntwo ]]\nlocal s = "a\\\nb"\nwait(1)\n'
+    assert [(f["line"], f["rule"]) for f in lint_luau(code)["findings"]] == [(5, "deprecated-wait")]
+
+
+def test_lint_unterminated_string_or_comment_does_not_crash_or_shift_lines():
+    assert [f["line"] for f in lint_luau('local s = "oops\nwait(1)')["findings"]] == [2]
+    assert lint_luau("--[[ never closed\nwait(1)")["findings"] == []
+
+
+def test_lint_still_finds_code_next_to_a_string():
+    r = lint_luau('print("x") wait(1)')
+    assert [f["rule"] for f in r["findings"]] == ["deprecated-wait"]
