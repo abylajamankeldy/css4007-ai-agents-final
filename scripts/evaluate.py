@@ -122,9 +122,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--live", action="store_true", help="use the real model (needs LLM_API_KEY)")
     ap.add_argument("--cases", default=os.path.join(ROOT, "eval", "cases.json"))
+    ap.add_argument("--ids", default="", help="comma-separated case ids to run, e.g. L08,C12 (writes results-<mode>-subset.*)")
     opts = ap.parse_args()
     cases = json.load(open(opts.cases, encoding="utf-8"))
-    mode = "live" if opts.live else "tools"
+    if opts.ids:
+        wanted = {i.strip() for i in opts.ids.split(",")}
+        cases = [c for c in cases if c["id"] in wanted]
+    mode = ("live" if opts.live else "tools") + ("-subset" if opts.ids else "")
 
     model = None
     if opts.live:
@@ -141,6 +145,7 @@ def main():
                    seconds=round(time.perf_counter() - started, 2))
         out["passed"] = out["skipped"] or (out["tool_ok"] and out["args_ok"] and not out["problems"])
         rows.append(out)
+        print(f"[{len(rows)}/{len(cases)}] {out['id']} {'PASS' if out['passed'] else 'FAIL'} ({out['seconds']} s)", flush=True)
         if opts.live:
             time.sleep(3.0)                              # не упираемся в лимит запросов Groq
 
