@@ -90,7 +90,12 @@ def run_live_case(case, model):
     code = (case.get("args") or {}).get("code")
     if code and code not in request:                      # в запросе должен быть сам код, иначе проверять модели нечего
         request += "\n```lua\n" + code + "\n```"
-    r = run_agent(request, model, [])
+    for attempt in range(4):                              # лимит запросов Groq: ждём и повторяем, это не ошибка модели
+        r = run_agent(request, model, [])
+        err = next((t.get("error", "") for t in r.trace if t.get("event") == "model_error"), "")
+        if r.stopped != "model_error" or "rate limit" not in err:
+            break
+        time.sleep(25)
     calls = r.tool_calls
     if r.stopped == "model_error":                       # сбой API — это не результат выбора инструмента
         err = next((t.get("error") for t in r.trace if t.get("event") == "model_error"), "unknown")
@@ -137,7 +142,7 @@ def main():
         out["passed"] = out["skipped"] or (out["tool_ok"] and out["args_ok"] and not out["problems"])
         rows.append(out)
         if opts.live:
-            time.sleep(1.0)                              # не упираемся в лимит запросов Groq
+            time.sleep(3.0)                              # не упираемся в лимит запросов Groq
 
     run_rows = [r for r in rows if not r["skipped"]]
     passed = sum(r["passed"] for r in run_rows)
