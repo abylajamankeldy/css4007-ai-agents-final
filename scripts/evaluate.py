@@ -86,7 +86,11 @@ def run_tools_case(case):
 
 def run_live_case(case, model):
     from luau_helper.agent import run_agent
-    r = run_agent(case["request"], model, [])
+    request = case["request"]
+    code = (case.get("args") or {}).get("code")
+    if code and code not in request:                      # в запросе должен быть сам код, иначе проверять модели нечего
+        request += "\n```lua\n" + code + "\n```"
+    r = run_agent(request, model, [])
     calls = r.tool_calls
     if r.stopped == "model_error":                       # сбой API — это не результат выбора инструмента
         err = next((t.get("error") for t in r.trace if t.get("event") == "model_error"), "unknown")
@@ -102,7 +106,7 @@ def run_live_case(case, model):
         problems.append(f"expected tool {case['tool']}, model called {[c['name'] for c in calls] or 'nothing'}")
         return {"tool_ok": False, "args_ok": False, "problems": problems, "answer": r.answer[:160],
                 "chosen": [c["name"] for c in calls], "stopped": r.stopped, "skipped": False}
-    args_ok = args_match(case["args"], first["arguments"])
+    args_ok = any(args_match(a, first["arguments"]) for a in [case["args"], *case.get("args_alt", [])])
     if not args_ok:
         problems.append(f"arguments {first['arguments']} do not match {case['args']}")
     return {"tool_ok": True, "args_ok": args_ok, "problems": problems, "answer": r.answer[:160],
