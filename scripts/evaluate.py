@@ -88,6 +88,10 @@ def run_live_case(case, model):
     from luau_helper.agent import run_agent
     r = run_agent(case["request"], model, [])
     calls = r.tool_calls
+    if r.stopped == "model_error":                       # сбой API — это не результат выбора инструмента
+        err = next((t.get("error") for t in r.trace if t.get("event") == "model_error"), "unknown")
+        return {"tool_ok": False, "args_ok": False, "problems": [f"model call failed: {err}"], "answer": r.answer[:160],
+                "chosen": [], "stopped": r.stopped, "skipped": False}
     if case["tool"] is None:
         return {"tool_ok": not calls, "args_ok": True, "answer": r.answer[:160], "chosen": [c["name"] for c in calls],
                 "problems": [] if not calls else [f"model called {[c['name'] for c in calls]}, expected no tool"],
