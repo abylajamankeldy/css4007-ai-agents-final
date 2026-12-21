@@ -68,3 +68,7 @@ Results are written to `eval/results-<mode>.md`. Tools mode before the week 16 f
 | `src/luau_helper/logs.py` | JSONL tool execution log |
 | `src/luau_helper/__main__.py` | Terminal chat |
 | `tests/` | pytest tests, fake model, small fixture cut from the real API dump |
+
+## AI assistance
+
+Claude (Anthropic; Claude Code and chat) was used as a coding assistant: first version of the code and tests, the evaluation script, the linter fix, and the weekly reports. The author ran everything locally, ran the live evaluation with his own Groq key, and is responsible for explaining the implementation. Details: `reports/final-report.md`.
