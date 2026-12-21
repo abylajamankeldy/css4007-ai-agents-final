@@ -1,0 +1,514 @@
+[
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "К сожалению, при попытке получить информацию из официального API‑dump произошла ошибка — файл с данными не найден. Поэтому я не могу сейчас предоставить точный ",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L01",
+  "request": "Какие параметры у TweenService:Create и что он возвращает?",
+  "tool": "lookup_roblox_api",
+  "seconds": 0.98,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "К сожалению, запрос к базе данных API Roblox не удался (ошибка : FileNotFoundError – файл api‑dump.json не найден). Поэтому я не могу сейчас предоставить точную",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L02",
+  "request": "Где объявлено событие Touched у Part?",
+  "tool": "lookup_roblox_api",
+  "seconds": 0.97,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "I tried to look up the current status of `Instance:Remove()` in the official Roblox API, but the lookup failed (the API dump could not be accessed).  \n\nBased on",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L03",
+  "request": "Is Instance:Remove() still recommended?",
+  "tool": "lookup_roblox_api",
+  "seconds": 1.01,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "I tried to look up **Players.LocalPlayer** in the Roblox API dump, but the lookup failed because the API data file isn’t available:\n\n```\ntool failed: FileNotFou",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L04",
+  "request": "What type is Players.LocalPlayer and where is it defined?",
+  "tool": "lookup_roblox_api",
+  "seconds": 0.85,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "К сожалению, при попытке проверить API произошла ошибка — файл с дампом API не найден, поэтому я не смог получить официальную информацию из базы Roblox.\n\nТем не",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L05",
+  "request": "Есть ли у Instance метод Clone2?",
+  "tool": "lookup_roblox_api",
+  "seconds": 1.2,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "К сожалению, при попытке получить информацию о `TweenService` произошла ошибка — файл с дампом API не найден. Поэтому я не могу сейчас предоставить точный списо",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L06",
+  "request": "Что есть у tweenservice?",
+  "tool": "lookup_roblox_api",
+  "seconds": 13.27,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "К сожалению, при попытке получить информацию о классе **TweenService** произошла ошибка — файл с дампом API Roblox не найден. Поэтому я не могу предоставить точ",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L07",
+  "request": "Покажи класс TweenServce",
+  "tool": "lookup_roblox_api",
+  "seconds": 13.14,
+  "passed": true
+ },
+ {
+  "tool_ok": false,
+  "args_ok": false,
+  "problems": [
+   "expected tool lookup_roblox_api, model called nothing"
+  ],
+  "answer": "### Sending data from the server to a **single** client\n\nRoblox provides `RemoteEvent` for one‑way communication from the server to the client (and vice‑versa).",
+  "chosen": [],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L08",
+  "request": "How do I send data from the server to one client with a RemoteEvent?",
+  "tool": "lookup_roblox_api",
+  "seconds": 8.42,
+  "passed": false
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "К сожалению, при попытке получить информацию из API‑дампа произошла ошибка — файл с данными не найден. Поэтому я не могу сейчас точно сказать, какого типа свойс",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L09",
+  "request": "Какого типа Humanoid.Health?",
+  "tool": "lookup_roblox_api",
+  "seconds": 13.18,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "Я попытался получить информацию о событии через `lookup_roblox_api`, но запрос завершился ошибкой — файл с дампом API не найден. Поэтому я не могу предоставить ",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L10",
+  "request": "Какое событие срабатывает, когда игрок заходит в игру?",
+  "tool": "lookup_roblox_api",
+  "seconds": 13.34,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "К сожалению, при попытке получить сведения об объекте **Debris** из официального API‑дампа произошла ошибка — файл с данными не найден. Поэтому я не могу предос",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L11",
+  "request": "Что умеет Debris?",
+  "tool": "lookup_roblox_api",
+  "seconds": 13.16,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "I tried to look up the `CFrame` member on the `BasePart` class, but the API‑lookup tool failed (it couldn’t find the API dump file). Because the lookup didn’t s",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L12",
+  "request": "Is CFrame a property of Part?",
+  "tool": "lookup_roblox_api",
+  "seconds": 13.22,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "К сожалению, попытка получить информацию из официального API‑дампа не удалась (ошибка : *FileNotFoundError: API dump not found*). Поэтому я не могу привести точ",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L13",
+  "request": "Как получить DataStore по имени?",
+  "tool": "lookup_roblox_api",
+  "seconds": 13.42,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The lookup didn’t find any class named **SuperPart** in the official Roblox API dump, which means that such a class does not exist in the standard Roblox engine",
+  "chosen": [
+   "lookup_roblox_api"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "L14",
+  "request": "Is there a class called SuperPart?",
+  "tool": "lookup_roblox_api",
+  "seconds": 13.31,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "**Lint result**\n\nThe script was checked as a **server‑side** script (`Script`).  \nThe linter found one error:\n\n| Line | Rule                | Severity | Message",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C01",
+  "request": "Check this server script: local p = game.Players.LocalPlayer",
+  "tool": "lint_luau",
+  "seconds": 13.55,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "Here’s what the linter reported for each line of your snippet:\n\n| Line | Rule | Severity | Message | Suggested fix |\n|------|------|----------|---------|-------",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C02",
+  "request": "Check my code for old functions",
+  "tool": "lint_luau",
+  "seconds": 13.29,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The lint tool found one problem:\n\n| Line | Rule                | Severity | Message                                            | Suggestion                     ",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C03",
+  "request": "Why does my game freeze? while true do print(1) end",
+  "tool": "lint_luau",
+  "seconds": 13.55,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The loop you posted is fine.  \n\n```lua\nwhile true do\n    print(1)\n    task.wait(1)   -- yields for 1 second each iteration\nend\n```\n\n- `while true do … end` crea",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C04",
+  "request": "Is this loop fine? while true do ... task.wait() end",
+  "tool": "lint_luau",
+  "seconds": 13.14,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "**Результат проверки**\n\n| Строка | Правило | Уровень | Сообщение | Предложение |\n|-------|----------|----------|-----------|--------------|\n| 1 | `lowercase-con",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C05",
+  "request": "Проверь: part.Touched:connect(f)",
+  "tool": "lint_luau",
+  "seconds": 13.27,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The linter found one issue:\n\n| Line | Rule                | Severity | Message                | Suggestion                                   |\n|------|---------",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C06",
+  "request": "Check: part:Remove()",
+  "tool": "lint_luau",
+  "seconds": 13.34,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The code passes the lint check, but the linter reported one informational finding:\n\n**Finding**  \n- **Rule:** `instance-new-parent` (info)  \n- **Message:** `Ins",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C07",
+  "request": "Check: Instance.new('Part', workspace)",
+  "tool": "lint_luau",
+  "seconds": 13.54,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The script was checked with the Luau linter and no issues were found:\n\n- **Findings:** none  \n- **Summary:** 0 finding(s)\n\nYour code follows best practices:\n\n``",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C08",
+  "request": "Check this clean script",
+  "tool": "lint_luau",
+  "seconds": 13.06,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The linter didn’t find any problems in the snippet you posted:\n\n```lua\n-- wait(1)\nprint(1)\n```\n\n**Why it’s clean**\n\n* The `wait(1)` call is inside a comment, so",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C09",
+  "request": "Check: a commented-out wait",
+  "tool": "lint_luau",
+  "seconds": 13.44,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The linting run didn’t find any problems with the snippet:\n\n```lua\nprint(\"please wait(5) seconds\")\n```\n\nThe word **`wait(`** appears only inside a string litera",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C10",
+  "request": "Check: a string that contains 'wait('",
+  "tool": "lint_luau",
+  "seconds": 13.4,
+  "passed": true
+ },
+ {
+  "tool_ok": true,
+  "args_ok": true,
+  "problems": [],
+  "answer": "The linter didn’t report any problems with the snippet you posted:\n\n```lua\n--[[\nwait(1)\nspawn(f)\n]]\nprint(1)\n```\n\n**Why there’s no warning**\n\n* The `wait(1)` an",
+  "chosen": [
+   "lint_luau"
+  ],
+  "stopped": "answered",
+  "skipped": false,
+  "id": "C11",
+  "request": "Check: wait inside a block comment",
+  "tool": "lint_luau",
+  "seconds": 13.29,
+  "passed": true
+ },
+ {
+  "tool_ok": false,
+  "args_ok": false,
+  "problems": [
+   "model call failed: rate limit reached, try again in a minute"
+  ],
+  "answer": "Sorry, the model is unavailable right now (rate limit reached, try again in a minute).",
+  "chosen": [],
+  "stopped": "model_error",
+  "skipped": false,
+  "id": "C12",
+  "request": "Check a client script with LocalPlayer",
+  "tool": "lint_luau",
+  "seconds": 0.11,
+  "passed": false
+ },
+ {
+  "tool_ok": false,
+  "args_ok": false,
+  "problems": [
+   "model call failed: rate limit reached, try again in a minute"
+  ],
+  "answer": "Sorry, the model is unavailable right now (rate limit reached, try again in a minute).",
+  "chosen": [],
+  "stopped": "model_error",
+  "skipped": false,
+  "id": "C13",
+  "request": "Check: loop, then wait afterwards",
+  "tool": "lint_luau",
+  "seconds": 0.11,
+  "passed": false
+ },
+ {
+  "tool_ok": false,
+  "args_ok": false,
+  "problems": [
+   "model call failed: rate limit reached, try again in a minute"
+  ],
+  "answer": "Sorry, the model is unavailable right now (rate limit reached, try again in a minute).",
+  "chosen": [],
+  "stopped": "model_error",
+  "skipped": false,
+  "id": "C14",
+  "request": "Check: loop yields with RunService",
+  "tool": "lint_luau",
+  "seconds": 0.11,
+  "passed": false
+ },
+ {
+  "tool_ok": false,
+  "args_ok": false,
+  "problems": [
+   "model call failed: rate limit reached, try again in a minute"
+  ],
+  "answer": "Sorry, the model is unavailable right now (rate limit reached, try again in a minute).",
+  "chosen": [],
+  "stopped": "model_error",
+  "skipped": false,
+  "id": "C15",
+  "request": "Check: wait is a method name, not the global",
+  "tool": "lint_luau",
+  "seconds": 0.13,
+  "passed": false
+ },
+ {
+  "tool_ok": false,
+  "args_ok": false,
+  "problems": [
+   "model call failed: rate limit reached, try again in a minute"
+  ],
+  "answer": "Sorry, the model is unavailable right now (rate limit reached, try again in a minute).",
+  "chosen": [],
+  "stopped": "model_error",
+  "skipped": false,
+  "id": "N01",
+  "request": "What is the difference between a Script and a LocalScript?",
+  "tool": null,
+  "seconds": 0.11,
+  "passed": false
+ },
+ {
+  "tool_ok": false,
+  "args_ok": false,
+  "problems": [
+   "model call failed: rate limit reached, try again in a minute"
+  ],
+  "answer": "Sorry, the model is unavailable right now (rate limit reached, try again in a minute).",
+  "chosen": [],
+  "stopped": "model_error",
+  "skipped": false,
+  "id": "N02",
+  "request": "Объясни, что такое RemoteEvent, одним абзацем.",
+  "tool": null,
+  "seconds": 0.11,
+  "passed": false
+ },
+ {
+  "tool_ok": false,
+  "args_ok": false,
+  "problems": [
+   "model call failed: rate limit reached, try again in a minute"
+  ],
+  "answer": "Sorry, the model is unavailable right now (rate limit reached, try again in a minute).",
+  "chosen": [],
+  "stopped": "model_error",
+  "skipped": false,
+  "id": "N03",
+  "request": "Привет! Что ты умеешь?",
+  "tool": null,
+  "seconds": 0.11,
+  "passed": false
+ }
+]
